@@ -7,3 +7,13 @@
 #dynamic_pricing_data .section.discount-value-controls input {
 	width: 250px;
 }
+
+/* Hide the campaign date fields by default */
+#dynamic_pricing_data .section.discount-date-controls {
+	display: none;
+}
+
+/* Widen the vendor date fields so the full date is visible */
+#dynamic_pricing_data #woocommerce-pricing-rules-wrap .pricing-rule-date-fields input {
+	width: 110px;
+}

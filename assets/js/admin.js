@@ -23,6 +23,12 @@ wrapper.forEach( ( wrapper ) => {
 			<label for="discount-value-set_${ uid }">${ tfdpaL10n.discountValue }</label>
 			<input type="text" id="discount-value-set_${ uid }" class="discount-value" name="trafficflow_discount_value[set_${ uid }]">
 		</div>
+		<div class="discount-date-controls section pricing-rule-date-fields">
+			<label for="discount-date-from-set_${ uid }">${ tfdpaL10n.discountDates }</label>
+			<input type="text" id="discount-date-from-set_${ uid }" class="short date_from discount-date-from" name="trafficflow_discount_date_from[set_${ uid }]" title="${ tfdpaL10n.discountDateHint }" placeholder="${ tfdpaL10n.datePlaceholderFrom }" maxlength="10" pattern="[0-9]{4}-(0[1-9]|1[012])-(0[1-9]|1[0-9]|2[0-9]|3[01])">
+			<input type="text" id="discount-date-to-set_${ uid }" class="short date_to discount-date-to" name="trafficflow_discount_date_to[set_${ uid }]" title="${ tfdpaL10n.discountDateHint }" placeholder="${ tfdpaL10n.datePlaceholderTo }" maxlength="10" pattern="[0-9]{4}-(0[1-9]|1[012])-(0[1-9]|1[0-9]|2[0-9]|3[01])">
+			<div class="clear"></div>
+		</div>
 	`;
 
 	dateFields.after( newContainer );
@@ -30,8 +36,13 @@ wrapper.forEach( ( wrapper ) => {
 	const discountValueControls = newContainer.querySelector(
 		'.discount-value-controls'
 	);
+	const discountDateControls = newContainer.querySelector(
+		'.discount-date-controls'
+	);
 	const discountType = newContainer.querySelector( '.discount-type' );
 	const discountValue = newContainer.querySelector( '.discount-value' );
+	const discountDateFrom = newContainer.querySelector( '.discount-date-from' );
+	const discountDateTo = newContainer.querySelector( '.discount-date-to' );
 
 	// Helpers to work with WooCommerce localized numbers.
 	const parseLocalizedNumber = ( raw ) => {
@@ -153,6 +164,7 @@ wrapper.forEach( ( wrapper ) => {
 		const selectedValue = this.value;
 		if ( selectedValue === 'fixed' || selectedValue === 'percentage' ) {
 			discountValueControls.style.display = 'block';
+			discountDateControls.style.display = 'block';
 			discountValue.required = true;
 
 			if ( selectedValue === 'fixed' ) {
@@ -169,9 +181,48 @@ wrapper.forEach( ( wrapper ) => {
 			}
 		} else {
 			discountValueControls.style.display = 'none';
+			discountDateControls.style.display = 'none';
 			discountValue.required = false;
+			discountDateFrom.value = '';
+			discountDateTo.value = '';
 		}
 	} );
+
+	if ( typeof window.jQuery === 'function' && window.jQuery.fn.datepicker ) {
+		const $ = window.jQuery;
+		$( [ discountDateFrom, discountDateTo ] )
+			.filter( ':not(.hasDatepicker)' )
+			.datepicker( {
+				defaultDate: '',
+				dateFormat: 'yy-mm-dd',
+				numberOfMonths: 1,
+				showButtonPanel: true,
+				showOn: 'button',
+				buttonImage:
+					typeof window.woocommerce_pricing_admin !== 'undefined'
+						? window.woocommerce_pricing_admin.calendar_image
+						: '',
+				buttonImageOnly: true,
+				onSelect( selectedDate ) {
+					const option = $( this ).is( '.date_from' )
+						? 'minDate'
+						: 'maxDate';
+					const instance = $( this ).data( 'datepicker' );
+					const date = $.datepicker.parseDate(
+						instance.settings.dateFormat ||
+							$.datepicker._defaults.dateFormat,
+						selectedDate,
+						instance.settings
+					);
+
+					$( this )
+						.parents( '.discount-date-controls' )
+						.find( 'input' )
+						.not( this )
+						.datepicker( 'option', option, date );
+				},
+			} );
+	}
 
 	// Validate and clamp when the value is "final" using WooCommerce-style formatting.
 	discountValue.addEventListener( 'change', function () {
@@ -227,5 +278,14 @@ wrapper.forEach( ( wrapper ) => {
 		}
 
 		discountType.dispatchEvent( new Event( 'change' ) );
+
+		// Set after the change handler, which clears both when type is none.
+		if ( existingData.date_from ) {
+			discountDateFrom.value = existingData.date_from;
+		}
+
+		if ( existingData.date_to ) {
+			discountDateTo.value = existingData.date_to;
+		}
 	}
 } );

@@ -1,26 +1,21 @@
 jQuery( document ).ready( function ( $ ) {
 	/**
-	 * Normalizes a string by converting to lowercase, handling special
-	 * characters, and removing extra whitespace. This helps in matching
-	 * variation names which can be inconsistent.
+	 * Normalizes a string for variation name matching.
+	 * Pure logic lives in pricing-core.js (TfdpaPricing).
 	 */
 	function normalizeChars( str ) {
-		if ( ! str ) return '';
-		return str
-			.toLowerCase()
-			.replace( /[-.']/g, ' ' )
-			.replace( /ü/g, 'ue' )
-			.replace( /ö/g, 'oe' )
-			.replace( /ä/g, 'ae' )
-			.replace( /[éèê]/g, 'e' )
-			.replace( /[àâ]/g, 'a' )
-			.replace( /[ïî]/g, 'i' )
-			.replace( /[ôö]/g, 'o' )
-			.replace( /[ùû]/g, 'u' )
-			.replace( /ç/g, 'c' )
-			.replace( /[^a-z0-9\s]/g, '' )
-			.replace( /\s+/g, ' ' )
-			.trim();
+		return TfdpaPricing.normalizeChars( str );
+	}
+
+	/**
+	 * Main single-product cart form (Blocksy / locale layouts vary: some omit #main-container).
+	 */
+	function getMainProductCartForm() {
+		const $specific = $( '#main-container #main article .product form.cart' ).first();
+		if ( $specific.length ) {
+			return $specific;
+		}
+		return $( '.product form.cart' ).first();
 	}
 
 	/**
@@ -28,9 +23,7 @@ jQuery( document ).ready( function ( $ ) {
 	 * selected variation.
 	 */
 	function isMainProductVariable() {
-		// Be more specific - look for the main product container within the main content area
-		// This avoids picking up products in search popups or other areas
-		const $mainProductForm = $( '#main-container #main article .product form.cart' ).first();
+		const $mainProductForm = getMainProductCartForm();
 		const $variationSelect = $mainProductForm.find( '.variations select' );
 		const selectedVariationName = $variationSelect.first().val();
 		const $productElement = $mainProductForm.closest('.product');
@@ -49,244 +42,73 @@ jQuery( document ).ready( function ( $ ) {
 	 * Gets the selected variation name from the main product.
 	 */
 	function getMainProductVariationName() {
-		const $mainProductForm = $( '.product form.cart' ).first();
+		const $mainProductForm = getMainProductCartForm();
 		const $variationSelect = $mainProductForm.find( '.variations select' );
 		return $variationSelect.first().val();
 	}
 
 	/**
 	 * Retrieves the pricing rules for a specific variation by its name.
-	 * It uses the normalizeChars function to ensure a match.
 	 * Uses the existing pricingRules object from blocksy-child theme.
 	 */
 	function getPricingRulesForVariation( variationName ) {
-		if ( ! variationName || typeof pricingRules === 'undefined' ) {
+		if ( typeof pricingRules === 'undefined' ) {
 			return null;
 		}
 
-		const normalizedVariationName = normalizeChars( variationName );
-		const matchingKey = Object.keys( pricingRules ).find(
-			( key ) => normalizeChars( key ) === normalizedVariationName
+		return TfdpaPricing.getPricingRulesForVariation(
+			variationName,
+			pricingRules
 		);
-
-		return matchingKey ? pricingRules[ matchingKey ] : null;
 	}
 
 	/**
 	 * Calculate TrafficFlow discounted price based on discount data.
+	 * Pure logic lives in pricing-core.js (TfdpaPricing).
 	 */
 	function calculateTrafficFlowPrice( basePrice, variationKey ) {
-		if (
-			typeof trafficflow_discount_data === 'undefined' ||
-			! trafficflow_discount_data.discounts ||
-			Object.keys( trafficflow_discount_data.discounts ).length === 0
-		) {
-			return parseFloat( basePrice.toFixed( 2 ) );
-		}
+		const discountData =
+			typeof trafficflow_discount_data !== 'undefined'
+				? trafficflow_discount_data
+				: null;
+		const rules =
+			typeof pricingRules !== 'undefined' ? pricingRules : null;
+		const qtyInput = document.querySelector( 'input.qty' );
+		const qty = qtyInput
+			? Math.max( 1, parseInt( qtyInput.value, 10 ) || 1 )
+			: 1;
 
-		const userRoles = trafficflow_discount_data.user_roles || [];
-		let discounts = trafficflow_discount_data.discounts;
-		let bestPrice = basePrice;
-
-		// If variationKey is provided, filter discounts to only those for the selected variation (normalized)
-		if ( variationKey && typeof discounts === 'object' ) {
-			const normalizedKey = normalizeChars( variationKey );
-			const matchingKey = Object.keys( discounts ).find(
-				( key ) => normalizeChars( key ) === normalizedKey
-			);
-
-			if ( matchingKey ) {
-				discounts = { [ matchingKey ]: discounts[ matchingKey ] };
-			}
-		}
-
-		// Find the best discount for the user
-		for ( const [ setId, discountSet ] of Object.entries( discounts ) ) {
-			// If discountSet is a single discount object, wrap it in an array for uniformity
-			const discountObjects = Array.isArray( discountSet )
-				? discountSet
-				: typeof discountSet === 'object' &&
-				  discountSet !== null &&
-				  ! discountSet.discount_type
-				? Object.values( discountSet )
-				: [ discountSet ];
-
-			discountObjects.forEach( ( discountData, idx ) => {
-				// Check if the user qualifies for this discount based on roles
-				const requiredRoles = discountData.required_roles || [];
-				const userQualifies =
-					requiredRoles.length === 0 ||
-					userRoles.some( ( role ) =>
-						requiredRoles.includes( role )
-					);
-
-				if ( ! userQualifies ) {
-					return; // Skip this discount if user roles do not match
-				}
-
-				if (
-					discountData.discount_type &&
-					discountData.discount_value
-				) {
-					// Determine role-scoped base for this set from pricingRules and current qty; fallback to basePrice
-					let roleBase = basePrice;
-					try {
-						const rulesForSet =
-							typeof pricingRules !== 'undefined'
-								? pricingRules[ setId ]
-								: undefined;
-						const qtyInput = document.querySelector( 'input.qty' );
-						const qty = qtyInput
-							? Math.max( 1, parseInt( qtyInput.value, 10 ) || 1 )
-							: 1;
-						if ( Array.isArray( rulesForSet ) ) {
-							for ( const rule of rulesForSet ) {
-								const from = parseInt( rule.from, 10 ) || 1;
-								const to =
-									rule.to === '' ||
-									rule.to === null ||
-									typeof rule.to === 'undefined'
-										? Number.MAX_SAFE_INTEGER
-										: parseInt( rule.to, 10 ) ||
-										  Number.MAX_SAFE_INTEGER;
-								if ( qty >= from && qty <= to ) {
-									if (
-										typeof rule.amount !== 'undefined' &&
-										rule.amount !== null
-									) {
-										roleBase = parseFloat( rule.amount );
-									}
-									break;
-								}
-							}
-						}
-					} catch ( e ) {
-						// silently fallback to basePrice
-					}
-
-					let discountedPrice = roleBase;
-					if ( discountData.discount_type === 'fixed' ) {
-						const discountAmount = parseFloat(
-							discountData.discount_value
-						);
-						discountedPrice = Math.max(
-							0,
-							roleBase - discountAmount
-						);
-					} else if ( discountData.discount_type === 'percentage' ) {
-						const discount =
-							roleBase *
-							( parseFloat( discountData.discount_value ) / 100 );
-						discountedPrice = roleBase - discount;
-					}
-
-					discountedPrice = Math.ceil(discountedPrice * 100) / 100;
-
-					if ( discountedPrice < bestPrice && discountedPrice > 0 ) {
-						bestPrice = discountedPrice;
-					}
-				}
-			} );
-		}
-
-		return parseFloat( bestPrice.toFixed( 2 ) );
+		return TfdpaPricing.calculateTrafficFlowPrice(
+			basePrice,
+			variationKey,
+			discountData,
+			rules,
+			qty
+		);
 	}
 
 	/**
-	 * Calculate savings display text for TrafficFlow discounts
-	 * Optimized to use pre-calculated data from PHP for better performance
+	 * Calculate savings display text for TrafficFlow discounts.
+	 * Pure logic lives in pricing-core.js (TfdpaPricing).
 	 */
 	function calculateSavingsDisplay( basePrice, trafficflowPrice ) {
-		if ( trafficflowPrice >= basePrice ) {
-			return '';
-		}
+		const discountData =
+			typeof trafficflow_discount_data !== 'undefined'
+				? trafficflow_discount_data
+				: null;
+		const l10n =
+			typeof tfdpaL10n !== 'undefined' ? tfdpaL10n : { save: 'Save' };
+		const currencySymbol = $( '.woocommerce-Price-currencySymbol' )
+			.first()
+			.text();
 
-		// Check if TrafficFlow discount data is available
-		if (
-			typeof trafficflow_discount_data === 'undefined' ||
-			! trafficflow_discount_data
-		) {
-			return '';
-		}
-
-		// Use pre-calculated savings display data from PHP if available (preferred method)
-		// PHP handles translations, formatting, and currency properly for both percentage and fixed discounts
-		if (
-			trafficflow_discount_data.savings_display &&
-			trafficflow_discount_data.savings_display.has_savings
-		) {
-			const savingsData = trafficflow_discount_data.savings_display;
-			return savingsData.display_text;
-		}
-
-		// Fallback: calculate manually using discount rules data
-		if (
-			! trafficflow_discount_data.discounts ||
-			Object.keys( trafficflow_discount_data.discounts ).length === 0
-		) {
-			return '';
-		}
-
-		const userRoles = trafficflow_discount_data.user_roles || [];
-		const discounts = trafficflow_discount_data.discounts;
-		let bestDiscount = null;
-		let bestPrice = basePrice;
-
-		// Find the best discount that would be applied to determine type
-		for ( const [ setId, discountData ] of Object.entries( discounts ) ) {
-			// Check if the user qualifies for this discount based on roles
-			const requiredRoles = discountData.required_roles || [];
-			const userQualifies =
-				requiredRoles.length === 0 ||
-				userRoles.some( ( role ) => requiredRoles.includes( role ) );
-
-			if ( ! userQualifies ) {
-				continue; // Skip if user does not qualify
-			}
-			if ( discountData.discount_type && discountData.discount_value ) {
-				let discountedPrice = basePrice;
-
-				if ( discountData.discount_type === 'fixed' ) {
-					// Fixed discount is an amount to subtract from base price
-					const discountAmount = parseFloat(
-						discountData.discount_value
-					);
-					discountedPrice = Math.max( 0, basePrice - discountAmount );
-				} else if ( discountData.discount_type === 'percentage' ) {
-					const discount =
-						basePrice *
-						( parseFloat( discountData.discount_value ) / 100 );
-					discountedPrice = basePrice - discount;
-				}
-
-				if ( discountedPrice < bestPrice && discountedPrice > 0 ) {
-					bestPrice = discountedPrice;
-					bestDiscount = discountData;
-				}
-			}
-		}
-
-		if ( ! bestDiscount ) {
-			return '';
-		}
-
-		// Generate savings text based on discount type (fallback when PHP data unavailable)
-		if ( bestDiscount.discount_type === 'percentage' ) {
-			return `${ tfdpaL10n.save } ${ Math.round(
-				bestDiscount.discount_value
-			) }%`;
-		} else if ( bestDiscount.discount_type === 'fixed' ) {
-			// For fixed discount amounts, the savings is the discount value itself
-			const discountAmount = parseFloat( bestDiscount.discount_value );
-			const currencySymbol =
-				$( '.woocommerce-Price-currencySymbol' ).first().text() ||
-				'CHF';
-			return `${
-				tfdpaL10n.save
-			} ${ currencySymbol } ${ discountAmount.toFixed( 2 ) }`;
-		}
-
-		return '';
+		return TfdpaPricing.calculateSavingsDisplay(
+			basePrice,
+			trafficflowPrice,
+			discountData,
+			l10n,
+			currencySymbol
+		);
 	}
 
 	/**
@@ -331,6 +153,93 @@ jQuery( document ).ready( function ( $ ) {
 		$container.find( '.trafficflow-price' ).html( '' );
 		$container.find( '.trafficflow-original' ).hide();
 		$container.find( '.trafficflow-savings' ).hide();
+	}
+
+	/**
+	 * Retrieves the reseller margin tier data for a specific variation by its name.
+	 */
+	function getMarginDataForVariation( variationName ) {
+		if (
+			typeof tfdpaMarginData === 'undefined' ||
+			typeof TfdpaPricing === 'undefined'
+		) {
+			return null;
+		}
+		return TfdpaPricing.getPricingRulesForVariation(
+			variationName,
+			tfdpaMarginData
+		);
+	}
+
+	/**
+	 * Updates the reseller UVP + Marge card for the current variation.
+	 * The UVP is always the single-piece end-customer price and the margin is the maximum
+	 * across reseller tiers, so neither value depends on the selected quantity.
+	 */
+	function updateResellerMarginCard() {
+		if (
+			typeof tfdpaMarginData === 'undefined' ||
+			typeof TfdpaPricing === 'undefined'
+		) {
+			return;
+		}
+
+		const isVariable = isMainProductVariable();
+		let $card;
+		let marginData;
+		if ( isVariable ) {
+			const variationName = getMainProductVariationName();
+			marginData = getMarginDataForVariation( variationName );
+			$card = $(
+				'.kn-reseller-margin[data-variation-name="' +
+					variationName +
+					'"]'
+			).first();
+			if ( ! $card.length ) {
+				$( '.kn-reseller-margin[data-variation-name]' ).each(
+					function () {
+						if (
+							normalizeChars( $( this ).attr( 'data-variation-name' ) ) ===
+							normalizeChars( variationName )
+						) {
+							$card = $( this );
+							return false;
+						}
+					}
+				);
+			}
+		} else {
+			marginData = tfdpaMarginData.simple;
+			$card = $( '.kn-reseller-margin:not([data-variation-name])' ).first();
+		}
+
+		if ( ! marginData || ! $card || ! $card.length ) {
+			return;
+		}
+
+		const computed = TfdpaPricing.computeMarginDisplay(
+			marginData.reseller_tiers,
+			marginData.endcustomer_tiers
+		);
+		if ( ! computed ) {
+			return;
+		}
+
+		const l10n = typeof tfdpaL10n !== 'undefined' ? tfdpaL10n : {};
+		const marginFormat = l10n.marginFormat || 'bis zu %s%%';
+		const $uvpValue = $card.find( '.kn-reseller-margin__uvp-value' );
+		const currencySymbol =
+			$uvpValue.find( '.woocommerce-Price-currencySymbol' ).prop( 'outerHTML' ) ||
+			'CHF';
+
+		$uvpValue.html(
+			`<span class="woocommerce-Price-amount amount">${ currencySymbol }&nbsp;${ computed.uvp.toFixed(
+				2
+			) }</span>`
+		);
+		$card
+			.find( '.kn-reseller-margin__margin-value' )
+			.text( marginFormat.replace( '%s', computed.maxMarginPct ).replace( '%%', '%' ) );
 	}
 
 	/**
@@ -444,13 +353,14 @@ jQuery( document ).ready( function ( $ ) {
 	 * Function to handle quantity changes from any source
 	 */
 	function onQuantityChange() {
-		const $mainProductForm = $( '#main-container #main article .product form.cart' ).first();
+		const $mainProductForm = getMainProductCartForm();
 		const $quantityInput = $mainProductForm.find(
 			'input[name="quantity"]'
 		);
 		const qty = parseInt( $quantityInput.val(), 10 ) || 1;
 
 		updatePriceBasedOnQuantity( qty );
+		updateResellerMarginCard();
 	}
 
 	/**
@@ -490,49 +400,25 @@ jQuery( document ).ready( function ( $ ) {
 	function togglePricingTable() {
 		const isVariableProduct = isMainProductVariable();
 		const selectedVariationName = getMainProductVariationName();
+		const toggleSelector = '.dynamic_pricing_table, .kn-reseller-margin';
 
 		if ( isVariableProduct ) {
-			$( '.dynamic_pricing_table' ).hide();
+			$( toggleSelector ).hide();
 
-			var $table = $(
-				'.dynamic_pricing_table[data-variation-name="' +
-					selectedVariationName +
-					'"]'
-			);
-			if ( $table.length > 0 ) {
-				$table.show();
-			} else {
-				let foundCaseInsensitive = false;
-				let matchedTable = null;
-				$( '.dynamic_pricing_table[data-variation-name]' ).each(
-					function () {
-						var tableName = $( this ).attr( 'data-variation-name' );
-						var normalizedTableName = normalizeChars( tableName );
-						var normalizedSelectedName = normalizeChars(
-							selectedVariationName
-						);
-
-						if ( normalizedTableName === normalizedSelectedName ) {
-							foundCaseInsensitive = true;
-							matchedTable = $( this );
-							return false; // break the loop
-						}
-					}
-				);
-
-				if ( foundCaseInsensitive && matchedTable ) {
-					matchedTable.show();
+			$( toggleSelector + '[data-variation-name]' ).each( function () {
+				if (
+					normalizeChars( $( this ).attr( 'data-variation-name' ) ) ===
+					normalizeChars( selectedVariationName )
+				) {
+					$( this ).show();
 				}
-			}
+			} );
 		} else {
-			// For simple products, show the default pricing table (if it exists)
-			$( '.dynamic_pricing_table' ).hide();
-			var $defaultTable = $(
-				'.dynamic_pricing_table:not([data-variation-name])'
-			);
-			if ( $defaultTable.length > 0 ) {
-				$defaultTable.show();
-			}
+			// For simple products, show the default (non-variation) elements.
+			$( toggleSelector ).hide();
+			$( toggleSelector )
+				.filter( ':not([data-variation-name])' )
+				.show();
 		}
 	}
 
@@ -550,4 +436,9 @@ jQuery( document ).ready( function ( $ ) {
 
 	togglePricingTable();
 	initVariableProductPricing();
+
+	// Sync the reseller margin card to the initial quantity on load.
+	if ( typeof tfdpaMarginData !== 'undefined' ) {
+		onQuantityChange();
+	}
 } );

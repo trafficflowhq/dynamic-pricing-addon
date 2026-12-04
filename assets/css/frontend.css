@@ -39,7 +39,6 @@ body.woocommerce-archive .final-price .woocommerce-Price-amount {
 body.woocommerce-shop .original-price .woocommerce-Price-amount,
 body.woocommerce-archive .original-price .woocommerce-Price-amount {
 	font-size: 12px;
-	margin-left: 5px;
 	text-decoration: line-through;
 }
 
@@ -49,7 +48,7 @@ body.woocommerce.woocommerce-archive span.onsale {
 	border-radius: 4px;
 	padding: 5px;
 	font-size: 14px;
-	font-weight: 400;
+	font-weight: 700;
 	color: #ffffff;
 }
 
@@ -73,20 +72,9 @@ body.woocommerce.woocommerce-archive span.onsale:before {
 	background: unset;
 }
 
-body.woocommerce.woocommerce-shop .price-cart-wrapper .price,
-body.woocommerce.woocommerce-archive .price-cart-wrapper .price {
-	display: flex;
-	flex-direction: column;
-	padding-right: 15px;
-}
-
-body.woocommerce.woocommerce-shop span.trafficflow-savings-badge,
-body.woocommerce.woocommerce-archive span.trafficflow-savings-badge {
-	position: absolute;
-	top: 15px;
-	left: 15px;
-	z-index: 1000;
-}
+/* Placement of the savings badge on product cards lives in the child theme
+   (pages/_shop-card.scss), which positions it next to the availability icon on
+   every card context rather than only on the shop and taxonomy archives. */
 
 body.woocommerce.woocommerce-shop
 	span.trafficflow-savings-badge

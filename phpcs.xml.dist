@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<ruleset name="Dynamic Pricing Addon">
+	<file>.</file>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+
+	<rule ref="TrafficFlow"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="trafficflow-dynamic-pricing-addon"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="tfdpa"/>
+				<element value="trafficflow_dynamic_pricing_addon"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Findings in the code imported from kingnature (1.2.5), frozen per file. Fix a rule and remove its block. -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax.Found">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-admin.php</exclude-pattern>
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-init.php</exclude-pattern>
+	</rule>
+	<rule ref="Generic.CodeAnalysis.EmptyStatement.DetectedCatch">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Formatting.MultipleStatementAlignment.NotSameWarning">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.FunctionComment.IncorrectTypeHint">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.FunctionComment.Missing">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+		<exclude-pattern>*/trafficflow-dynamic-pricing-addon.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.FunctionComment.MissingParamTag">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.InlineComment.InvalidEndChar">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.LongConditionClosingComment.Missing">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-admin.php</exclude-pattern>
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.PostStatementComment.Found">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-admin.php</exclude-pattern>
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.VariableComment.Missing">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.PHP.CommentedOutCode.Found">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames.listFound">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames.returnFound">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Universal.Operators.StrictComparisons.LooseEqual">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="Universal.Operators.StrictComparisons.LooseNotEqual">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-admin.php</exclude-pattern>
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-init.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DevelopmentFunctions.error_log_print_r">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.YodaConditions.NotYoda">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Security.EscapeOutput.OutputNotEscaped">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Security.NonceVerification.Missing">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.json_encode_json_encode">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.Capabilities.Unknown">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-admin.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n.TextDomainMismatch">
+		<exclude-pattern>*/includes/class-trafficflow-dynamic-pricing-addon-frontend.php</exclude-pattern>
+	</rule>
+</ruleset>

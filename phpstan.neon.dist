@@ -1,0 +1,13 @@
+includes:
+	- vendor/trafficflowhq/trafficflow-dev-toolbox/phpstan/base.neon
+	- phpstan-baseline.neon
+
+parameters:
+	paths:
+		- trafficflow-dynamic-pricing-addon.php
+		- includes
+	bootstrapFiles:
+		- tests/phpstan/bootstrap.php
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+		- vendor/wpsyntex/polylang-stubs/polylang-stubs.php
