@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8b70cd4e9995654622851cd08c9467fd",
+    "content-hash": "607c58231a3fa963b4473e18e9085018",
     "packages": [],
     "packages-dev": [
         {
@@ -4960,16 +4960,16 @@
         },
         {
             "name": "trafficflowhq/dev-toolbox",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/trafficflowhq/dev-toolbox.git",
-                "reference": "6170601e81f21c20d682754172835481a49695d6"
+                "reference": "cd972b40dd285c9459e046a80775c06c56f7aef6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/trafficflowhq/dev-toolbox/zipball/6170601e81f21c20d682754172835481a49695d6",
-                "reference": "6170601e81f21c20d682754172835481a49695d6",
+                "url": "https://api.github.com/repos/trafficflowhq/dev-toolbox/zipball/cd972b40dd285c9459e046a80775c06c56f7aef6",
+                "reference": "cd972b40dd285c9459e046a80775c06c56f7aef6",
                 "shasum": ""
             },
             "require": {
@@ -5002,10 +5002,10 @@
             ],
             "description": "Shared lint rules, test setup and GitHub workflows for TrafficFlow WordPress plugins.",
             "support": {
-                "source": "https://github.com/trafficflowhq/dev-toolbox/tree/v1.0.0",
+                "source": "https://github.com/trafficflowhq/dev-toolbox/tree/v1.0.1",
                 "issues": "https://github.com/trafficflowhq/dev-toolbox/issues"
             },
-            "time": "2026-12-04T15:08:47+00:00"
+            "time": "2026-12-04T15:26:02+00:00"
         },
         {
             "name": "webmozart/assert",

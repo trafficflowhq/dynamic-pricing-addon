@@ -17,7 +17,7 @@
 	],
 	"require-dev": {
 		"php-stubs/woocommerce-stubs": "^10.0",
-		"trafficflowhq/dev-toolbox": "1.0.0",
+		"trafficflowhq/dev-toolbox": "1.0.1",
 		"wpsyntex/polylang-stubs": "^3.7"
 	},
 	"config": {
