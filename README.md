@@ -32,6 +32,39 @@ Add-on for WooCommerce that enables **role-based discounts** when using the [Dyn
 
 Both date pairs use the same semantics and the same date picker: inclusive whole days in the site timezone, `YYYY-MM-DD`, and either bound may be left empty for an open-ended window. Leaving both empty means no date restriction. An end date earlier than the start date is discarded on save, since such a window could never match.
 
+## Development
+
+Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/dev-toolbox) at `v1.0.0`.
+
+```bash
+composer install && pnpm install
+```
+
+```bash
+composer lint:php && composer phpstan && composer test:php
+```
+
+```bash
+pnpm lint:js && pnpm lint:css && pnpm test:js
+```
+
+The code came from the kingnature repo with version 1.2.5. Its lint findings from that day are frozen, so only new code must pass every rule: per file and rule in `phpcs.xml.dist`, in `phpstan-baseline.neon`, in `eslint-suppressions.json`, and in the `overrides` of `stylelint.config.cjs`. When you fix a finding, remove it from the frozen list.
+
+## Release
+
+1. Raise `Version:` in the plugin header and `TRAFFICFLOW_DYNAMIC_PRICING_ADDON_VERSION` in a PR.
+2. After the merge, tag the merge commit with the same version:
+
+    ```bash
+    git tag v1.2.6
+    ```
+
+    ```bash
+    git push origin v1.2.6
+    ```
+
+3. The release workflow builds `trafficflow-dynamic-pricing-addon.zip` and attaches it to the GitHub release. Each shop takes it in its own update PR. Never change the plugin inside a shop repo.
+
 ## License
 
-GPL-2.0+
+GPL-2.0-or-later. See [LICENSE](LICENSE).

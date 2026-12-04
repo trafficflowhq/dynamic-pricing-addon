@@ -1,0 +1,11 @@
+{
+	"description": "Shared contract for fixed-amount discounts: base price + discount amount => price the shop displays (rounded to the cent). Asserted by PHP (tfdpa_calculate_discount_price, formatted with number_format) and JS (TfdpaPricing.calculateTrafficFlowPrice). Amounts <= 0 must leave the base price untouched. Amounts exceeding the base price are excluded: PHP returns a negative price while JS clamps to the base (known finding).",
+	"cases": [
+		{ "name": "10.00 off 100.00", "base": "100.00", "value": "10.00", "expected": "90.00" },
+		{ "name": "5.00 off 49.90", "base": "49.90", "value": "5.00", "expected": "44.90" },
+		{ "name": "2.45 off 19.95", "base": "19.95", "value": "2.45", "expected": "17.50" },
+		{ "name": "4.99 off 5.00", "base": "5.00", "value": "4.99", "expected": "0.01" },
+		{ "name": "guard: zero amount keeps base", "base": "100.00", "value": "0", "expected": "100.00" },
+		{ "name": "guard: negative amount keeps base", "base": "100.00", "value": "-5", "expected": "100.00" }
+	]
+}

@@ -17,3 +17,7 @@ vendor/
 
 
 
+
+# Tools
+.phpunit.cache/
+/dist/

@@ -1,0 +1,109 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method WC_Product\:\:get_available_variations\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with float will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Method TrafficFlow_Dynamic_Pricing_Addon_Frontend\:\:find_dynamic_pricing_set_for_variation\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Method TrafficFlow_Dynamic_Pricing_Addon_Frontend\:\:get_dynamic_price_for_variation\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Method TrafficFlow_Dynamic_Pricing_Addon_Frontend\:\:tfdpa_get_base_lang_post_id\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^PHPDoc tag @return with type string is incompatible with native type void\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$price of method WC_Product\:\:set_price\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$product of method TrafficFlow_Dynamic_Pricing_Addon_Frontend\:\:tfdpa_generate_variable_product_price_html\(\) expects WC_Product_Variable, WC_Product given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Cart\:\:set_cart_contents_tax\(\) expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Cart\:\:set_cart_contents_total\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Cart\:\:set_subtotal\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Cart\:\:set_subtotal_tax\(\) expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Cart\:\:set_total\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and array\{set_id\: string, base\: NAN\|float\<5\.0E\-324, max\>, final\: NAN\|float\<5\.0E\-324, max\>, discount\: array\<mixed\>, role\: string, tiers\: array\<mixed\>, has_hard_override\: bool, tier_match\: array\{from\: int, to\: int\<1, max\>, width\: mixed\}\} will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and mixed will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 4
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php
+
+		-
+			message: '#^Variable \$variation_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/class-trafficflow-dynamic-pricing-addon-frontend.php

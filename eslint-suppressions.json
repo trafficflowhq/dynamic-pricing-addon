@@ -1,0 +1,63 @@
+{
+  "assets/js/admin.js": {
+    "no-shadow": {
+      "count": 1
+    },
+    "no-undef": {
+      "count": 12
+    },
+    "prettier/prettier": {
+      "count": 6
+    }
+  },
+  "assets/js/frontend.js": {
+    "camelcase": {
+      "count": 7
+    },
+    "jsdoc/require-param": {
+      "count": 9
+    },
+    "no-lonely-if": {
+      "count": 1
+    },
+    "no-undef": {
+      "count": 17
+    },
+    "prettier/prettier": {
+      "count": 12
+    }
+  },
+  "assets/js/pricing-core.js": {
+    "curly": {
+      "count": 1
+    },
+    "jsdoc/check-line-alignment": {
+      "count": 1
+    },
+    "jsdoc/require-param": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-shadow": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 3
+    },
+    "prettier/prettier": {
+      "count": 5
+    }
+  },
+  "tests/js/pricing-core.test.js": {
+    "prettier/prettier": {
+      "count": 27
+    }
+  },
+  "tests/js/savings-display.test.js": {
+    "prettier/prettier": {
+      "count": 17
+    }
+  }
+}

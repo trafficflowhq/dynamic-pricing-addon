@@ -1,0 +1,14 @@
+{
+	"description": "Shared contract for variation-name normalization: input => normalized string. Asserted by PHP (tfdpa_normalize_chars) and JS (TfdpaPricing.normalizeChars). Uppercase umlauts (Ü/Ö/Ä) are excluded: PHP strtolower() is ASCII-only so they get stripped, while JS toLowerCase() maps them to ue/oe/ae (known finding).",
+	"cases": [
+		{ "name": "plain product name", "input": "Vitamin D3 forte", "expected": "vitamin d3 forte" },
+		{ "name": "lowercase umlaut", "input": "Grüner-Tee Extrakt", "expected": "gruener tee extrakt" },
+		{ "name": "french accents", "input": "café-crème", "expected": "cafe creme" },
+		{ "name": "apostrophe and cedilla", "input": "L'Aperçu Deluxe", "expected": "l apercu deluxe" },
+		{ "name": "symbols stripped", "input": "100% Bio!", "expected": "100 bio" },
+		{ "name": "whitespace collapsed", "input": "  spaced   out  ", "expected": "spaced out" },
+		{ "name": "dashes to spaces", "input": "à-la-carte", "expected": "a la carte" },
+		{ "name": "dots to spaces", "input": "Dr. Müller's Nr.1", "expected": "dr mueller s nr 1" },
+		{ "name": "empty string", "input": "", "expected": "" }
+	]
+}

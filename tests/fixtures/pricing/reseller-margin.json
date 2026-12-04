@@ -1,0 +1,49 @@
+{
+	"description": "Shared contract for the reseller margin card: reseller + end-customer tier tables => single-piece UVP and the maximum margin percentage. Asserted by PHP (tfdpa_compute_max_margin) and JS (TfdpaPricing.computeMarginDisplay). The UVP is always the end-customer base at quantity 1; every reseller tier's margin is measured against that fixed UVP and the largest margin is returned, rounded to a whole number. Field order matters: the PHP loader passes the JSON values positionally as (resellerTiers, endcustomerTiers, expectedUvp, expectedMaxMarginPct). Null-return guards (no quantity-1 UVP, no positive margin) are asserted separately in each suite.",
+	"cases": [
+		{
+			"name": "vitality shot: five reseller tiers vs 44.80 UVP",
+			"resellerTiers": [
+				{ "from": 1, "to": 2, "base": 30.0 },
+				{ "from": 3, "to": 5, "base": 28.7 },
+				{ "from": 6, "to": 11, "base": 26.9 },
+				{ "from": 12, "to": 29, "base": 25.5 },
+				{ "from": 30, "to": null, "base": 23.3 }
+			],
+			"endcustomerTiers": [ { "from": 1, "to": null, "base": 44.8 } ],
+			"expectedUvp": 44.8,
+			"expectedMaxMarginPct": 48
+		},
+		{
+			"name": "ignores end-customer bulk tiers, uses quantity-1 UVP only",
+			"resellerTiers": [
+				{ "from": 1, "to": 2, "base": 30.0 },
+				{ "from": 30, "to": null, "base": 23.3 }
+			],
+			"endcustomerTiers": [
+				{ "from": 1, "to": 1, "base": 44.8 },
+				{ "from": 2, "to": 3, "base": 40.3 },
+				{ "from": 4, "to": null, "base": 37.9 }
+			],
+			"expectedUvp": 44.8,
+			"expectedMaxMarginPct": 48
+		},
+		{
+			"name": "single reseller tier: margin rounds to nearest whole percent",
+			"resellerTiers": [ { "from": 1, "to": null, "base": 33.6 } ],
+			"endcustomerTiers": [ { "from": 1, "to": null, "base": 44.8 } ],
+			"expectedUvp": 44.8,
+			"expectedMaxMarginPct": 25
+		},
+		{
+			"name": "best margin comes from the largest-quantity reseller tier",
+			"resellerTiers": [
+				{ "from": 1, "to": 9, "base": 40.0 },
+				{ "from": 10, "to": null, "base": 20.0 }
+			],
+			"endcustomerTiers": [ { "from": 1, "to": null, "base": 50.0 } ],
+			"expectedUvp": 50.0,
+			"expectedMaxMarginPct": 60
+		}
+	]
+}
