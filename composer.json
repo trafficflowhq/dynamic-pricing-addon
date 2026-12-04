@@ -12,12 +12,12 @@
 	"repositories": [
 		{
 			"type": "vcs",
-			"url": "https://github.com/trafficflowhq/dev-toolbox"
+			"url": "https://github.com/trafficflowhq/trafficflow-dev-toolbox"
 		}
 	],
 	"require-dev": {
 		"php-stubs/woocommerce-stubs": "^10.0",
-		"trafficflowhq/dev-toolbox": "1.0.1",
+		"trafficflowhq/trafficflow-dev-toolbox": "2.0.0",
 		"wpsyntex/polylang-stubs": "^3.7"
 	},
 	"config": {

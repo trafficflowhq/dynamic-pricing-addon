@@ -1,4 +1,4 @@
-const toolbox = require( '@trafficflowhq/dev-toolbox/stylelint' );
+const toolbox = require( '@trafficflowhq/trafficflow-dev-toolbox/stylelint' );
 
 module.exports = {
 	...toolbox,

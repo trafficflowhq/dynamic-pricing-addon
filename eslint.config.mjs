@@ -1,1 +1,1 @@
-export { default } from '@trafficflowhq/dev-toolbox/eslint';
+export { default } from '@trafficflowhq/trafficflow-dev-toolbox/eslint';

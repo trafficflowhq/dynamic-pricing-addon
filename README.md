@@ -34,7 +34,7 @@ Both date pairs use the same semantics and the same date picker: inclusive whole
 
 ## Development
 
-Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/dev-toolbox) at `v1.0.1`.
+Lint rules, tests and the release come from the [Dev Toolbox](https://github.com/trafficflowhq/trafficflow-dev-toolbox) at `v2.0.0`.
 
 ```bash
 composer install && pnpm install

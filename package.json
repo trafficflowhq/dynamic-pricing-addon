@@ -9,7 +9,7 @@
 		"test:js": "vitest run tests/js"
 	},
 	"devDependencies": {
-		"@trafficflowhq/dev-toolbox": "github:trafficflowhq/dev-toolbox#v1.0.1"
+		"@trafficflowhq/trafficflow-dev-toolbox": "github:trafficflowhq/trafficflow-dev-toolbox#v2.0.0"
 	},
 	"packageManager": "pnpm@10.29.2"
 }
