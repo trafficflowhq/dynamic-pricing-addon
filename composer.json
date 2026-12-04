@@ -1,5 +1,5 @@
 {
-	"name": "trafficflowhq/dynamic-pricing-addon",
+	"name": "trafficflowhq/trafficflow-dynamic-pricing-addon",
 	"description": "Role-based discounts for WooCommerce Dynamic Pricing.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
